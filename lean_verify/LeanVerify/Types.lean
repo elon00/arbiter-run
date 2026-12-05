@@ -1,12 +1,9 @@
+-- Grounded in arbiter-run (contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def arbiter_runUnitCostWei : Nat := 100000
+def arbiter_runMaxCap : Nat := 10000
+def arbiter_runDecimals : Nat := 18
+inductive ArbiterRunErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
